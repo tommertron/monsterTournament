@@ -315,6 +315,19 @@ def items_table(items):
 
 # ─── Rules HTML ──────────────────────────────────────────────────────────────
 
+def tags_table(fighters):
+    """Build the 'monster tags' reference table from the live roster."""
+    tag_map = {}
+    for f in fighters:
+        for t in f.get("tags", []):
+            tag_map.setdefault(t, []).append(f["name"])
+    rows = ""
+    for tag in sorted(tag_map):
+        label = tag.replace("_", " ").title()
+        rows += f'\n  <tr><td>{label}</td><td>{", ".join(tag_map[tag])}</td></tr>'
+    return f'<table>\n  <tr><th>Tag</th><th>Fighters</th></tr>{rows}\n</table>'
+
+
 RULES_HTML = """
 <div class="rules section-break">
 
@@ -387,23 +400,13 @@ RULES_HTML = """
 <p><strong>Tiebreaker:</strong> If both players' last monsters are knocked out in the same round, the player whose monster had more HP before the killing blow wins. If still tied, replay the final battle with fresh monsters.</p>
 
 <h3>Monster tags (for item rules)</h3>
-<table>
-  <tr><th>Tag</th><th>Fighters</th></tr>
-  <tr><td>Giant</td><td>Godzilla, Kraken</td></tr>
-  <tr><td>Brute</td><td>Godzilla, Werewolf, Kraken</td></tr>
-  <tr><td>Magic User</td><td>Vampire, Wizard, Witch</td></tr>
-  <tr><td>Undead</td><td>Vampire, Mummy, Witch</td></tr>
-  <tr><td>Mechanical</td><td>Robot</td></tr>
-  <tr><td>Agile</td><td>Ninja</td></tr>
-  <tr><td>Beast</td><td>Werewolf, Kraken</td></tr>
-  <tr><td>Human</td><td>Pirate</td></tr>
-</table>
+__TAGS_TABLE__
 
 <h3>Notable counter relationships</h3>
 <ul>
   <li><strong>Kraken</strong> counters <strong>Ninja</strong> — Kraken's passive caps Ninja's SPD to 1, gutting Shadow Strike</li>
   <li><strong>Werewolf</strong> resists <strong>Vampire</strong> — immune to Mesmerize</li>
-  <li><strong>Witch / Wizard</strong> counter <strong>Godzilla</strong> — Hex and Shrink Spell cripple his ATK</li>
+  <li><strong>Witch / Wizard</strong> counter <strong>big bruisers</strong> — Hex and Shrink Spell cripple a heavy hitter's ATK</li>
   <li><strong>Mummy</strong> punishes turtling — 1 curse damage every round, no way to block it</li>
 </ul>
 
@@ -466,7 +469,7 @@ def build_html(config):
 {items_table(items)}
 </div>
 
-{RULES_HTML}
+{RULES_HTML.replace("__TAGS_TABLE__", tags_table(fighters))}
 
 </body>
 </html>"""

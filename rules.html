@@ -212,27 +212,6 @@ p  { margin-bottom: 8px; line-height: 1.5; }
 
 <div class="fighter-card">
   <div class="card-header">
-    <div class="name">Godzilla</div>
-    <div class="hp">HP: 10</div>
-  </div>
-  <div class="stats">
-    <span><span class="label">ATK</span>5</span>
-    <span><span class="label">DEF</span>4</span>
-    <span><span class="label">SPD</span>1</span>
-  </div>
-  <div class="ability">
-    <div class="ability-label">Passive</div>
-    <div class="ability-text">Ignores DEF ≤3</div>
-  </div>
-  <div class="ability">
-    <div class="ability-label">Special</div>
-    <div class="ability-text">Atomic Breath: 3 unblockable dmg</div>
-  </div>
-  <div class="tags">giant, brute</div>
-</div>
-
-<div class="fighter-card">
-  <div class="card-header">
     <div class="name">Ninja</div>
     <div class="hp">HP: 10</div>
   </div>
@@ -1049,12 +1028,6 @@ p  { margin-bottom: 8px; line-height: 1.5; }
     <th>Passive</th><th>Special</th>
   </tr>
     <tr>
-      <td><strong>Godzilla</strong></td>
-      <td>5</td><td>4</td><td>1</td>
-      <td>Ignores DEF ≤3</td>
-      <td>Atomic Breath: 3 unblockable dmg</td>
-    </tr>
-    <tr>
       <td><strong>Ninja</strong></td>
       <td>2</td><td>2</td><td>5</td>
       <td>Auto-dodges the first attack of the match</td>
@@ -1423,21 +1396,28 @@ p  { margin-bottom: 8px; line-height: 1.5; }
 <h3>Monster tags (for item rules)</h3>
 <table>
   <tr><th>Tag</th><th>Fighters</th></tr>
-  <tr><td>Giant</td><td>Godzilla, Kraken</td></tr>
-  <tr><td>Brute</td><td>Godzilla, Werewolf, Kraken</td></tr>
-  <tr><td>Magic User</td><td>Vampire, Wizard, Witch</td></tr>
-  <tr><td>Undead</td><td>Vampire, Mummy, Witch</td></tr>
+  <tr><td>Agile</td><td>Ninja, Marine, Griffin, Alien, Leprechaun</td></tr>
+  <tr><td>Armored</td><td>Knight</td></tr>
+  <tr><td>Beast</td><td>Werewolf, Kraken, Slime, Swamp Monster, Dragon, Sasquatch, Yeti, Griffin, Minotaur, Cerberus, Giant Ape, Giant Lizard, Unicorn</td></tr>
+  <tr><td>Brute</td><td>Werewolf, Kraken, Dragon, Sasquatch, Yeti, Minotaur, Orc, Ogre, Giant Ape, Zombie</td></tr>
+  <tr><td>Cosmic</td><td>Cthulhu, Alien</td></tr>
+  <tr><td>Eldritch</td><td>Possessed Doll, Cthulhu, Medusa</td></tr>
+  <tr><td>Giant</td><td>Kraken, Swamp Monster, Dragon, Cthulhu, Ogre, Giant Ape, Giant Lizard</td></tr>
+  <tr><td>Human</td><td>Pirate, Knight, Marine, Orc, Leprechaun</td></tr>
+  <tr><td>Lycanthrope</td><td>Werewolf</td></tr>
+  <tr><td>Magic User</td><td>Vampire, Wizard, Witch, Ghost, Possessed Doll, Cthulhu, Medusa, Unicorn, Leprechaun</td></tr>
   <tr><td>Mechanical</td><td>Robot</td></tr>
-  <tr><td>Agile</td><td>Ninja</td></tr>
-  <tr><td>Beast</td><td>Werewolf, Kraken</td></tr>
-  <tr><td>Human</td><td>Pirate</td></tr>
+  <tr><td>Mythic</td><td>Griffin, Minotaur, Cerberus, Medusa, Unicorn</td></tr>
+  <tr><td>Nature</td><td>Slime, Swamp Monster, Sasquatch, Yeti</td></tr>
+  <tr><td>Spirit</td><td>Ghost</td></tr>
+  <tr><td>Undead</td><td>Vampire, Mummy, Witch, Ghost, Possessed Doll, Cerberus, Zombie</td></tr>
 </table>
 
 <h3>Notable counter relationships</h3>
 <ul>
   <li><strong>Kraken</strong> counters <strong>Ninja</strong> — Kraken's passive caps Ninja's SPD to 1, gutting Shadow Strike</li>
   <li><strong>Werewolf</strong> resists <strong>Vampire</strong> — immune to Mesmerize</li>
-  <li><strong>Witch / Wizard</strong> counter <strong>Godzilla</strong> — Hex and Shrink Spell cripple his ATK</li>
+  <li><strong>Witch / Wizard</strong> counter <strong>big bruisers</strong> — Hex and Shrink Spell cripple a heavy hitter's ATK</li>
   <li><strong>Mummy</strong> punishes turtling — 1 curse damage every round, no way to block it</li>
 </ul>
 

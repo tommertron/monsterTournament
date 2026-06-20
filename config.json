@@ -1,80 +1,407 @@
 {
   "gauntlet": {
-    "fighters_per_hand": 5,
-    "items_per_hand": 3,
+    "fighters_per_hand": 3,
+    "items_per_hand": 2,
     "items_drawn_per_battle": 1
   },
   "fighters": [
-    {"name": "Ninja",         "atk": 2, "def": 2, "spd": 5, "tags": ["agile"],
-     "passive": "Auto-dodges the first attack of the match", "special": "Shadow Strike + Vanish: SPD-gap unblockable dmg, then untargetable this round"},
-    {"name": "Vampire",       "atk": 3, "def": 3, "spd": 3, "tags": ["undead", "magic_user"],
-     "passive": "Heals 1 HP whenever it deals damage", "special": "Mesmerize: 2 dmg + opponent skips next turn. Werewolf is immune."},
-    {"name": "Robot",         "atk": 4, "def": 4, "spd": 2, "tags": ["mechanical"],
-     "passive": "Immune to all control/debuff effects", "special": "Overclock: takes a second action this round"},
-    {"name": "Wizard",        "atk": 2, "def": 2, "spd": 3, "tags": ["magic_user"],
-     "passive": "Copies the last special used against her", "special": "Counterspell: cancels opponent special + 2 dmg"},
-    {"name": "Pirate",        "atk": 3, "def": 2, "spd": 3, "tags": ["human"],
-     "passive": "Roll d6 at match start — 4-6: gains +1 to all stats; 1-3: no bonus", "special": "Cannonball: roll d6 — 4-6: 4 dmg; 1-3: miss"},
-    {"name": "Werewolf",      "atk": 3, "def": 3, "spd": 3, "tags": ["beast", "brute", "lycanthrope"],
-     "passive": "Gains +1 ATK and +1 DEF each time it takes damage (untransformed only). Immune to Mesmerize.", "special": "Transform: stats permanently become ATK 5 / DEF 3 / SPD 5. Heals 3 HP."},
-    {"name": "Kraken",        "atk": 3, "def": 4, "spd": 1, "tags": ["giant", "beast", "brute"],
-     "passive": "Opponent SPD treated as 1. +1 ATK if opponent ATK ≥ 4 at match start.", "special": "Drag Under: removes opponent special + ATK -2"},
-    {"name": "Mummy",         "atk": 2, "def": 4, "spd": 1, "tags": ["undead"],
-     "passive": "Deals 1 curse dmg to opponent at end of every round", "special": "Ancient Curse: disables opponent passive 3 rounds"},
-    {"name": "Witch",         "atk": 2, "def": 3, "spd": 2, "tags": ["undead", "magic_user"],
-     "passive": "Places 2 traps at match start — each deals 1 dmg when opponent attacks", "special": "Hex: 2 dmg + opp ATK→1, opp DEF -1, Witch ATK +2 permanently"},
-    {"name": "Slime",         "atk": 2, "def": 4, "spd": 2, "tags": ["nature", "beast"],
-     "passive": "Regenerates 1 HP at end of each round", "special": "Engulf: 2 dmg + opponent DEF -2 permanently"},
-    {"name": "Swamp Monster", "atk": 4, "def": 3, "spd": 2, "tags": ["giant", "nature", "beast"],
-     "passive": "Opponent SPD -2 at match start (mired in the bog)", "special": "Quagmire: 2 dmg + bog poison 2 dmg/round × 3 + opponent SPD -2"},
-    {"name": "Dragon",        "atk": 5, "def": 3, "spd": 3, "tags": ["giant", "brute", "beast"],
-     "passive": "Scales reduce all incoming damage by 1 (min 1 per hit)", "special": "Fire Breath: 3 unblockable dmg + burns for 1 dmg/round × 3"},
-    {"name": "Knight",        "atk": 3, "def": 5, "spd": 2, "tags": ["human", "armored"],
-     "passive": "Heavy armour reduces all incoming damage by 1 (min 1 per hit)", "special": "Lancer Charge: guaranteed 4 dmg (ignores DEF)"},
-    {"name": "Marine",        "atk": 4, "def": 2, "spd": 3, "tags": ["human", "agile"],
-     "passive": "Combat training: deals +1 dmg when winning an attack clash", "special": "Frag Out: 3 unblockable dmg + shrapnel 1 dmg/round × 2"},
-    {"name": "Ghost",         "atk": 2, "def": 1, "spd": 5, "tags": ["undead", "spirit", "magic_user"],
-     "passive": "Incorporeal: when attacked physically, roll d6 — 4-6: attack phases through Ghost (miss)", "special": "Haunt: 3 dmg + opponent passive disabled 3 rounds"},
-    {"name": "Sasquatch",     "atk": 4, "def": 3, "spd": 2, "tags": ["beast", "brute", "nature"],
-     "passive": "Wild Instinct: if opponent SPD ≥ 4, gains +2 ATK and +1 SPD at match start", "special": "Thunderclap: 2 dmg + opponent DEF -2 permanently"},
-    {"name": "Yeti",          "atk": 4, "def": 4, "spd": 1, "tags": ["beast", "brute", "nature"],
-     "passive": "Frozen Grip: each time Yeti deals damage, opponent loses 1 SPD (min 1, stacks)", "special": "Blizzard: 2 dmg + opponent SPD -2 + frostbite 1 dmg/round × 2"},
-    {"name": "Griffin",       "atk": 4, "def": 2, "spd": 5, "tags": ["beast", "agile", "mythic"],
-     "passive": "Dive Bomb: first attack of the match deals +2 bonus dmg", "special": "Talon Rake: 4 unblockable dmg"},
-    {"name": "Minotaur",      "atk": 5, "def": 3, "spd": 2, "tags": ["beast", "brute", "mythic"],
-     "passive": "Labyrinthine Fury: Minotaur attacks cannot be dodged", "special": "Gore: 4 dmg; heals 2 HP if opponent is below 5 HP"},
-    {"name": "Possessed Doll","atk": 2, "def": 2, "spd": 4, "tags": ["undead", "magic_user", "eldritch"],
-     "passive": "Poltergeist: whenever Possessed Doll takes damage, the attacker takes 1 dmg back", "special": "Possession: 2 dmg + opponent skips next turn"},
-    {"name": "Cthulhu",       "atk": 5, "def": 4, "spd": 2, "tags": ["giant", "eldritch", "cosmic", "magic_user"],
-     "passive": "Cosmic Terror: opponent ATK -1 and SPD -1 at match start", "special": "Psychic Assault: 4 unblockable dmg + opponent passive disabled 3 rounds"},
-    {"name": "Orc",           "atk": 4, "def": 3, "spd": 2, "tags": ["human", "brute"],
-     "passive": "Battle Frenzy: gains +1 ATK and +1 SPD each time it takes damage", "special": "Pillage: 3 dmg + steals opponent item if they have one"},
-    {"name": "Ogre",          "atk": 5, "def": 4, "spd": 1, "tags": ["giant", "brute"],
-     "passive": "Thick Skin: attacks from opponents with ATK ≤ 3 deal 0 damage", "special": "Boulder Throw: 4 unblockable dmg"},
-    {"name": "Cerberus",      "atk": 3, "def": 3, "spd": 4, "tags": ["beast", "mythic", "undead"],
-     "passive": "Pack Instinct: when opponent drops to 5 HP or below, gains +2 ATK (triggers once)", "special": "Hellfire Bite: 3 dmg + opponent passive off 2 rounds + hellfire 1 dmg/round × 3"},
-    {"name": "Alien",         "atk": 3, "def": 2, "spd": 5, "tags": ["agile", "cosmic"],
-     "passive": "Xenobiology: immune to poison, curse, and all damage-over-time effects", "special": "Acid Spit: 2 dmg + opponent DEF -2 permanently"},
-    {"name": "Medusa",        "atk": 3, "def": 3, "spd": 3, "tags": ["mythic", "magic_user", "eldritch"],
-     "passive": "Stone Aura: opponent ATK -1 and DEF -1 at match start (partially petrified)", "special": "Full Gaze: opponent DEF -2, SPD -1, skips next turn"},
-    {"name": "Giant Ape",     "atk": 5, "def": 3, "spd": 2, "tags": ["giant", "brute", "beast"],
-     "passive": "Mighty Strength: attacks always deal at least 2 damage", "special": "Chest Pound: 2 dmg + opponent skips next turn"},
-    {"name": "Giant Lizard",  "atk": 4, "def": 4, "spd": 2, "tags": ["giant", "beast"],
-     "passive": "Armoured Hide: all incoming damage reduced by 1 (min 1 per hit)", "special": "Tail Sweep: 2 dmg + opponent skips next turn"},
-    {"name": "Zombie",        "atk": 3, "def": 2, "spd": 1, "tags": ["undead", "brute"],
-     "passive": "Undying: the first time Zombie would be eliminated, it survives at 1 HP instead", "special": "Infectious Bite: 2 dmg + opponent ATK -1 and DEF -1 permanently"},
-    {"name": "Unicorn",       "atk": 3, "def": 3, "spd": 4, "tags": ["beast", "mythic", "magic_user"],
-     "passive": "Healing Aura: restores 1 HP at end of each round", "special": "Horn Pierce: 4 unblockable dmg"},
-    {"name": "Leprechaun",    "atk": 2, "def": 2, "spd": 5, "tags": ["human", "agile", "magic_user"],
-     "passive": "Lucky: when taking any hit, roll d6 — 1-2: completely dodge the attack", "special": "Pot of Gold: heals self 2 HP + opponent skips next turn (distracted by gold)"}
+    {
+      "name": "Ninja",
+      "atk": 2,
+      "def": 2,
+      "spd": 5,
+      "tags": [
+        "agile"
+      ],
+      "passive": "Auto-dodges the first attack of the match",
+      "special": "Shadow Strike + Vanish: SPD-gap unblockable dmg, then untargetable this round"
+    },
+    {
+      "name": "Vampire",
+      "atk": 3,
+      "def": 3,
+      "spd": 3,
+      "tags": [
+        "undead",
+        "magic_user"
+      ],
+      "passive": "Heals 1 HP whenever it deals damage",
+      "special": "Mesmerize: 2 dmg + opponent skips next turn. Werewolf is immune."
+    },
+    {
+      "name": "Robot",
+      "atk": 4,
+      "def": 4,
+      "spd": 2,
+      "tags": [
+        "mechanical"
+      ],
+      "passive": "Immune to all control/debuff effects",
+      "special": "Overclock: takes a second action this round"
+    },
+    {
+      "name": "Wizard",
+      "atk": 2,
+      "def": 2,
+      "spd": 3,
+      "tags": [
+        "magic_user"
+      ],
+      "passive": "Copies the last special used against her",
+      "special": "Counterspell: cancels opponent special + 2 dmg"
+    },
+    {
+      "name": "Pirate",
+      "atk": 3,
+      "def": 2,
+      "spd": 3,
+      "tags": [
+        "human"
+      ],
+      "passive": "Roll d6 at match start — 4-6: gains +1 to all stats; 1-3: no bonus",
+      "special": "Cannonball: roll d6 — 4-6: 4 dmg; 1-3: miss"
+    },
+    {
+      "name": "Werewolf",
+      "atk": 3,
+      "def": 3,
+      "spd": 3,
+      "tags": [
+        "beast",
+        "brute",
+        "lycanthrope"
+      ],
+      "passive": "Gains +1 ATK and +1 DEF each time it takes damage (untransformed only). Immune to Mesmerize.",
+      "special": "Transform: stats permanently become ATK 5 / DEF 3 / SPD 5. Heals 3 HP."
+    },
+    {
+      "name": "Kraken",
+      "atk": 3,
+      "def": 4,
+      "spd": 1,
+      "tags": [
+        "giant",
+        "beast",
+        "brute"
+      ],
+      "passive": "Opponent SPD treated as 1. +1 ATK if opponent ATK ≥ 4 at match start.",
+      "special": "Drag Under: removes opponent special + ATK -2"
+    },
+    {
+      "name": "Mummy",
+      "atk": 2,
+      "def": 4,
+      "spd": 1,
+      "tags": [
+        "undead"
+      ],
+      "passive": "Deals 1 curse dmg to opponent at end of every round",
+      "special": "Ancient Curse: disables opponent passive 3 rounds"
+    },
+    {
+      "name": "Witch",
+      "atk": 2,
+      "def": 3,
+      "spd": 2,
+      "tags": [
+        "undead",
+        "magic_user"
+      ],
+      "passive": "Places 2 traps at match start — each deals 1 dmg when opponent attacks",
+      "special": "Hex: 2 dmg + opp ATK→1, opp DEF -1, Witch ATK +2 permanently"
+    },
+    {
+      "name": "Slime",
+      "atk": 2,
+      "def": 4,
+      "spd": 2,
+      "tags": [
+        "nature",
+        "beast"
+      ],
+      "passive": "Regenerates 1 HP at end of each round",
+      "special": "Engulf: 2 dmg + opponent DEF -2 permanently"
+    },
+    {
+      "name": "Swamp Monster",
+      "atk": 4,
+      "def": 3,
+      "spd": 2,
+      "tags": [
+        "giant",
+        "nature",
+        "beast"
+      ],
+      "passive": "Opponent SPD -2 at match start (mired in the bog)",
+      "special": "Quagmire: 2 dmg + bog poison 2 dmg/round × 3 + opponent SPD -2"
+    },
+    {
+      "name": "Dragon",
+      "atk": 5,
+      "def": 3,
+      "spd": 3,
+      "tags": [
+        "giant",
+        "brute",
+        "beast"
+      ],
+      "passive": "Scales reduce all incoming damage by 1 (min 1 per hit)",
+      "special": "Fire Breath: 3 unblockable dmg + burns for 1 dmg/round × 3"
+    },
+    {
+      "name": "Knight",
+      "atk": 3,
+      "def": 5,
+      "spd": 2,
+      "tags": [
+        "human",
+        "armored"
+      ],
+      "passive": "Heavy armour reduces all incoming damage by 1 (min 1 per hit)",
+      "special": "Lancer Charge: guaranteed 4 dmg (ignores DEF)"
+    },
+    {
+      "name": "Marine",
+      "atk": 4,
+      "def": 2,
+      "spd": 3,
+      "tags": [
+        "human",
+        "agile"
+      ],
+      "passive": "Combat training: deals +1 dmg when winning an attack clash",
+      "special": "Frag Out: 3 unblockable dmg + shrapnel 1 dmg/round × 2"
+    },
+    {
+      "name": "Ghost",
+      "atk": 2,
+      "def": 1,
+      "spd": 5,
+      "tags": [
+        "undead",
+        "spirit",
+        "magic_user"
+      ],
+      "passive": "Incorporeal: when attacked physically, roll d6 — 4-6: attack phases through Ghost (miss)",
+      "special": "Haunt: 3 dmg + opponent passive disabled 3 rounds"
+    },
+    {
+      "name": "Sasquatch",
+      "atk": 4,
+      "def": 3,
+      "spd": 2,
+      "tags": [
+        "beast",
+        "brute",
+        "nature"
+      ],
+      "passive": "Wild Instinct: if opponent SPD ≥ 4, gains +2 ATK and +1 SPD at match start",
+      "special": "Thunderclap: 2 dmg + opponent DEF -2 permanently"
+    },
+    {
+      "name": "Yeti",
+      "atk": 4,
+      "def": 4,
+      "spd": 1,
+      "tags": [
+        "beast",
+        "brute",
+        "nature"
+      ],
+      "passive": "Frozen Grip: each time Yeti deals damage, opponent loses 1 SPD (min 1, stacks)",
+      "special": "Blizzard: 2 dmg + opponent SPD -2 + frostbite 1 dmg/round × 2"
+    },
+    {
+      "name": "Griffin",
+      "atk": 4,
+      "def": 2,
+      "spd": 5,
+      "tags": [
+        "beast",
+        "agile",
+        "mythic"
+      ],
+      "passive": "Dive Bomb: first attack of the match deals +2 bonus dmg",
+      "special": "Talon Rake: 4 unblockable dmg"
+    },
+    {
+      "name": "Minotaur",
+      "atk": 5,
+      "def": 3,
+      "spd": 2,
+      "tags": [
+        "beast",
+        "brute",
+        "mythic"
+      ],
+      "passive": "Labyrinthine Fury: Minotaur attacks cannot be dodged",
+      "special": "Gore: 4 dmg; heals 2 HP if opponent is below 5 HP"
+    },
+    {
+      "name": "Possessed Doll",
+      "atk": 2,
+      "def": 2,
+      "spd": 4,
+      "tags": [
+        "undead",
+        "magic_user",
+        "eldritch"
+      ],
+      "passive": "Poltergeist: whenever Possessed Doll takes damage, the attacker takes 1 dmg back",
+      "special": "Possession: 2 dmg + opponent skips next turn"
+    },
+    {
+      "name": "Cthulhu",
+      "atk": 5,
+      "def": 4,
+      "spd": 2,
+      "tags": [
+        "giant",
+        "eldritch",
+        "cosmic",
+        "magic_user"
+      ],
+      "passive": "Cosmic Terror: opponent ATK -1 and SPD -1 at match start",
+      "special": "Psychic Assault: 4 unblockable dmg + opponent passive disabled 3 rounds"
+    },
+    {
+      "name": "Orc",
+      "atk": 4,
+      "def": 3,
+      "spd": 2,
+      "tags": [
+        "human",
+        "brute"
+      ],
+      "passive": "Battle Frenzy: gains +1 ATK and +1 SPD each time it takes damage",
+      "special": "Pillage: 3 dmg + steals opponent item if they have one"
+    },
+    {
+      "name": "Ogre",
+      "atk": 5,
+      "def": 4,
+      "spd": 1,
+      "tags": [
+        "giant",
+        "brute"
+      ],
+      "passive": "Thick Skin: attacks from opponents with ATK ≤ 3 deal 0 damage",
+      "special": "Boulder Throw: 4 unblockable dmg"
+    },
+    {
+      "name": "Cerberus",
+      "atk": 3,
+      "def": 3,
+      "spd": 4,
+      "tags": [
+        "beast",
+        "mythic",
+        "undead"
+      ],
+      "passive": "Pack Instinct: when opponent drops to 5 HP or below, gains +2 ATK (triggers once)",
+      "special": "Hellfire Bite: 3 dmg + opponent passive off 2 rounds + hellfire 1 dmg/round × 3"
+    },
+    {
+      "name": "Alien",
+      "atk": 3,
+      "def": 2,
+      "spd": 5,
+      "tags": [
+        "agile",
+        "cosmic"
+      ],
+      "passive": "Xenobiology: immune to poison, curse, and all damage-over-time effects",
+      "special": "Acid Spit: 2 dmg + opponent DEF -2 permanently"
+    },
+    {
+      "name": "Medusa",
+      "atk": 3,
+      "def": 3,
+      "spd": 3,
+      "tags": [
+        "mythic",
+        "magic_user",
+        "eldritch"
+      ],
+      "passive": "Stone Aura: opponent ATK -1 and DEF -1 at match start (partially petrified)",
+      "special": "Full Gaze: opponent DEF -2, SPD -1, skips next turn"
+    },
+    {
+      "name": "Giant Ape",
+      "atk": 5,
+      "def": 3,
+      "spd": 2,
+      "tags": [
+        "giant",
+        "brute",
+        "beast"
+      ],
+      "passive": "Mighty Strength: attacks always deal at least 2 damage",
+      "special": "Chest Pound: 2 dmg + opponent skips next turn"
+    },
+    {
+      "name": "Giant Lizard",
+      "atk": 4,
+      "def": 4,
+      "spd": 2,
+      "tags": [
+        "giant",
+        "beast"
+      ],
+      "passive": "Armoured Hide: all incoming damage reduced by 1 (min 1 per hit)",
+      "special": "Tail Sweep: 2 dmg + opponent skips next turn"
+    },
+    {
+      "name": "Zombie",
+      "atk": 3,
+      "def": 2,
+      "spd": 1,
+      "tags": [
+        "undead",
+        "brute"
+      ],
+      "passive": "Undying: the first time Zombie would be eliminated, it survives at 1 HP instead",
+      "special": "Infectious Bite: 2 dmg + opponent ATK -1 and DEF -1 permanently"
+    },
+    {
+      "name": "Unicorn",
+      "atk": 3,
+      "def": 3,
+      "spd": 4,
+      "tags": [
+        "beast",
+        "mythic",
+        "magic_user"
+      ],
+      "passive": "Healing Aura: restores 1 HP at end of each round",
+      "special": "Horn Pierce: 4 unblockable dmg"
+    },
+    {
+      "name": "Leprechaun",
+      "atk": 2,
+      "def": 2,
+      "spd": 5,
+      "tags": [
+        "human",
+        "agile",
+        "magic_user"
+      ],
+      "passive": "Lucky: when taking any hit, roll d6 — 1-2: completely dodge the attack",
+      "special": "Pot of Gold: heals self 2 HP + opponent skips next turn (distracted by gold)"
+    }
   ],
   "items": [
     {
       "name": "Iron Sword",
       "category": "weapon",
       "desc": "2 unblockable dmg. Agile fighters get +1 bonus dmg.",
-      "cant_use": ["giant", "mechanical"],
-      "bonus_for": ["agile"],
+      "cant_use": [
+        "giant",
+        "mechanical"
+      ],
+      "bonus_for": [
+        "agile"
+      ],
       "base_damage": 2,
       "bonus_damage": 3
     },
@@ -82,16 +409,25 @@
       "name": "Magic Amulet",
       "category": "magic",
       "desc": "Absorbs next hit. Magic users also reflect 1 dmg back.",
-      "cant_use": ["mechanical"],
-      "bonus_for": ["magic_user"],
+      "cant_use": [
+        "mechanical"
+      ],
+      "bonus_for": [
+        "magic_user"
+      ],
       "reflect_damage": 1
     },
     {
       "name": "Health Potion",
       "category": "potion",
       "desc": "Restore 4 HP. Beasts get extra healing (6 HP).",
-      "cant_use": ["undead", "mechanical"],
-      "bonus_for": ["beast"],
+      "cant_use": [
+        "undead",
+        "mechanical"
+      ],
+      "bonus_for": [
+        "beast"
+      ],
       "base_heal": 4,
       "bonus_heal": 6
     },
@@ -99,8 +435,14 @@
       "name": "Poison Dagger",
       "category": "weapon",
       "desc": "Poisons opponent 1 dmg/round × 3. Agile fighters and Witch deal double poison.",
-      "cant_use": ["giant", "mechanical"],
-      "bonus_for": ["agile", "Witch"],
+      "cant_use": [
+        "giant",
+        "mechanical"
+      ],
+      "bonus_for": [
+        "agile",
+        "Witch"
+      ],
       "base_dps": 1,
       "bonus_dps": 2,
       "duration": 3
@@ -109,8 +451,13 @@
       "name": "Cannon",
       "category": "weapon",
       "desc": "3 unblockable dmg. Human fighters deal more (4 dmg).",
-      "cant_use": ["agile", "magic_user"],
-      "bonus_for": ["human"],
+      "cant_use": [
+        "agile",
+        "magic_user"
+      ],
+      "bonus_for": [
+        "human"
+      ],
       "base_damage": 3,
       "bonus_damage": 4
     },
@@ -119,7 +466,9 @@
       "category": "dark",
       "desc": "Disables opponent passive 3 rounds. Undead also deal 1 bonus dmg.",
       "cant_use": [],
-      "bonus_for": ["undead"],
+      "bonus_for": [
+        "undead"
+      ],
       "disable_rounds": 3,
       "bonus_damage": 1
     },
@@ -127,8 +476,13 @@
       "name": "Rage Tonic",
       "category": "potion",
       "desc": "Permanently +2 ATK. Brutes gain +3 ATK instead.",
-      "cant_use": ["mechanical", "magic_user"],
-      "bonus_for": ["brute"],
+      "cant_use": [
+        "mechanical",
+        "magic_user"
+      ],
+      "bonus_for": [
+        "brute"
+      ],
       "base_atk_gain": 2,
       "bonus_atk_gain": 3
     },
@@ -136,8 +490,13 @@
       "name": "Speed Boots",
       "category": "gear",
       "desc": "Permanently +2 SPD. Agile fighters gain +3 SPD instead.",
-      "cant_use": ["giant", "mechanical"],
-      "bonus_for": ["agile"],
+      "cant_use": [
+        "giant",
+        "mechanical"
+      ],
+      "bonus_for": [
+        "agile"
+      ],
       "base_spd_gain": 2,
       "bonus_spd_gain": 3
     },
@@ -145,8 +504,12 @@
       "name": "Grenade",
       "category": "weapon",
       "desc": "3 unblockable dmg. Brutes hurl it harder for 4 dmg.",
-      "cant_use": ["giant"],
-      "bonus_for": ["brute"],
+      "cant_use": [
+        "giant"
+      ],
+      "bonus_for": [
+        "brute"
+      ],
       "base_damage": 3,
       "bonus_damage": 4
     },
@@ -154,8 +517,12 @@
       "name": "Shrink Spell",
       "category": "magic",
       "desc": "Magic users only. Opponent ATK -3, DEF -1. Bonus: also deals 2 dmg.",
-      "only_for": ["magic_user"],
-      "bonus_for": ["magic_user"],
+      "only_for": [
+        "magic_user"
+      ],
+      "bonus_for": [
+        "magic_user"
+      ],
       "atk_reduction": 3,
       "def_reduction": 1,
       "bonus_damage": 2
@@ -164,8 +531,12 @@
       "name": "Tome of Power",
       "category": "magic",
       "desc": "Magic users only. Permanently +2 ATK. Wizard also gains +1 SPD.",
-      "only_for": ["magic_user"],
-      "bonus_for": ["Wizard"],
+      "only_for": [
+        "magic_user"
+      ],
+      "bonus_for": [
+        "Wizard"
+      ],
       "base_atk_gain": 2,
       "bonus_spd_gain": 1
     },
@@ -173,16 +544,26 @@
       "name": "Wolf Fang",
       "category": "relic",
       "desc": "Lycanthropes only. Triggers Transform immediately and heals 3 HP.",
-      "only_for": ["lycanthrope"],
-      "bonus_for": ["lycanthrope"],
+      "only_for": [
+        "lycanthrope"
+      ],
+      "bonus_for": [
+        "lycanthrope"
+      ],
       "base_heal": 3
     },
     {
       "name": "Armour Polish",
       "category": "gear",
       "desc": "Permanently +2 DEF. Armoured fighters gain +3 DEF instead.",
-      "cant_use": ["agile", "magic_user", "cosmic"],
-      "bonus_for": ["armored"],
+      "cant_use": [
+        "agile",
+        "magic_user",
+        "cosmic"
+      ],
+      "bonus_for": [
+        "armored"
+      ],
       "base_def_gain": 2,
       "bonus_def_gain": 3
     },
@@ -191,7 +572,9 @@
       "category": "potion",
       "desc": "Heal 3 HP. Usable by anyone (even undead and mechanical).",
       "cant_use": [],
-      "bonus_for": ["nature"],
+      "bonus_for": [
+        "nature"
+      ],
       "base_heal": 3,
       "bonus_heal": 5
     },
@@ -199,17 +582,26 @@
       "name": "Holy Water",
       "category": "magic",
       "desc": "3 dmg. Deals double dmg (6) to undead. Undead cannot use it.",
-      "cant_use": ["undead"],
+      "cant_use": [
+        "undead"
+      ],
       "bonus_for": [],
       "base_damage": 3,
-      "double_vs": ["undead"]
+      "double_vs": [
+        "undead"
+      ]
     },
     {
       "name": "Cursed Idol",
       "category": "dark",
       "desc": "Eldritch and undead only. 3 dmg + opponent DEF -1 and ATK -1.",
-      "only_for": ["eldritch", "undead"],
-      "bonus_for": ["eldritch"],
+      "only_for": [
+        "eldritch",
+        "undead"
+      ],
+      "bonus_for": [
+        "eldritch"
+      ],
       "base_damage": 3,
       "bonus_damage": 1,
       "atk_reduction": 1,

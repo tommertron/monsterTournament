@@ -368,8 +368,6 @@ class Fighter:
         return 1 if self.atk_hexed else self.atk
 
     def effective_def(self, attacker):
-        if attacker.name == "Godzilla" and attacker.passive_ok and self.def_ <= 3:
-            return 0
         return self.def_
 
     def calc_damage(self, opponent):
@@ -388,7 +386,6 @@ class Fighter:
             return [f"  {self.name}'s special was removed — fizzles!"], False
         immune = opponent.name == "Robot" and opponent.passive_ok
         n = self.name
-        if n == "Godzilla":       return self._sp_atomic_breath(opponent, immune)
         if n == "Ninja":          return self._sp_vanish(opponent, immune)
         if n == "Vampire":        return self._sp_mesmerize(opponent, immune)
         if n == "Robot":          return self._sp_overclock(opponent, immune)
@@ -424,13 +421,6 @@ class Fighter:
 
     def _immune_msg(self, opponent):
         return [f"  → {opponent.name} immune to control (Robot passive)."]
-
-    def _sp_atomic_breath(self, opp, immune):
-        log = [f"  {self.name}: Atomic Breath!"]
-        opp.hp -= 3
-        log.append(f"  → 3 unblockable dmg → {opp.name} HP:{opp.hp}")
-        self._wizard_copy(opp)
-        return log, False
 
     def _sp_vanish(self, opp, immune):
         spd_diff = min(3, max(1, self.effective_spd(opp) - opp.spd))
@@ -797,7 +787,7 @@ class Fighter:
     def _wizard_copy(self, opponent):
         if opponent.name == "Wizard" and opponent.passive_ok and self.name != "Robot":
             opponent.copied_special = {
-                "Godzilla": "Atomic Breath", "Ninja":    "Shadow Strike",
+                "Ninja":    "Shadow Strike",
                 "Vampire":  "Mesmerize",     "Robot":    "Overclock",
                 "Wizard":   "Counterspell",  "Pirate":   "Cannonball",
                 "Werewolf": "Transform",     "Kraken":   "Drag Under",
