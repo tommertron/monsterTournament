@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monster Tournament — Printable Rules &amp; Cards</title>
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Georgia, serif;
+    font-size: 10pt;
+    color: #111;
+    background: #fff;
+    padding: 0.5in;
+}
+
+h1 { font-size: 22pt; text-align: center; margin-bottom: 4px; letter-spacing: 2px; }
+h2 { font-size: 14pt; margin: 24px 0 10px; border-bottom: 2px solid #333; padding-bottom: 4px; }
+h3 { font-size: 11pt; margin: 16px 0 6px; }
+
+p  { margin-bottom: 8px; line-height: 1.5; }
+
+.subtitle {
+    text-align: center;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 32px;
+}
+
+/* ── Card grids ── */
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+/* ── Fighter cards ── */
+.fighter-card {
+    width: 2.25in;
+    min-height: 3.2in;
+    border: 2px solid #222;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    page-break-inside: avoid;
+    font-size: 8.5pt;
+}
+
+.fighter-card .card-header {
+    background: #222;
+    color: #fff;
+    padding: 6px 8px;
+}
+
+.fighter-card .card-header .name {
+    font-size: 11pt;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.fighter-card .card-header .hp {
+    font-size: 8pt;
+    opacity: 0.85;
+    margin-top: 1px;
+}
+
+.fighter-card .stats {
+    display: flex;
+    justify-content: space-around;
+    background: #eee;
+    padding: 5px 4px;
+    font-weight: bold;
+    font-size: 9pt;
+    border-bottom: 1px solid #aaa;
+}
+
+.fighter-card .stats span { text-align: center; }
+.fighter-card .stats .label { display: block; font-size: 6.5pt; font-weight: normal; color: #555; }
+
+.fighter-card .ability {
+    padding: 5px 8px;
+    border-bottom: 1px solid #ddd;
+    flex: 1;
+}
+
+.fighter-card .ability .ability-label {
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #777;
+    margin-bottom: 2px;
+}
+
+.fighter-card .ability .ability-text {
+    line-height: 1.35;
+}
+
+.fighter-card .tags {
+    padding: 4px 8px;
+    font-size: 7pt;
+    color: #777;
+    font-style: italic;
+    border-top: 1px solid #eee;
+}
+
+/* ── Item cards ── */
+.item-card {
+    width: 2.25in;
+    min-height: 2.4in;
+    border: 2px solid #444;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    page-break-inside: avoid;
+    font-size: 8.5pt;
+}
+
+.item-card .card-header {
+    background: #444;
+    color: #fff;
+    padding: 5px 8px;
+}
+
+.item-card .card-header .name {
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+.item-card .card-header .category {
+    font-size: 7pt;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.item-card .desc {
+    padding: 6px 8px;
+    flex: 1;
+    line-height: 1.35;
+}
+
+.item-card .restrictions {
+    padding: 4px 8px 6px;
+    font-size: 7.5pt;
+    border-top: 1px solid #ddd;
+    line-height: 1.5;
+}
+
+.cant  { color: #900; }
+.bonus { color: #060; }
+.only  { color: #007; }
+
+/* ── Rules section ── */
+.rules table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 9pt;
+}
+
+.rules th {
+    background: #222;
+    color: #fff;
+    padding: 5px 8px;
+    text-align: left;
+}
+
+.rules td {
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    vertical-align: top;
+}
+
+.rules tr:nth-child(even) td { background: #f5f5f5; }
+
+.rules ul, .rules ol {
+    margin: 4px 0 10px 18px;
+    line-height: 1.7;
+}
+
+.section-break {
+    page-break-before: always;
+}
+
+.page-break {
+    page-break-after: always;
+    height: 0;
+}
+
+@media print {
+    body { padding: 0.3in; }
+    .no-print { display: none; }
+    h2 { page-break-after: avoid; }
+}
+</style>
+</head>
+<body>
+
+<h1>Monster Tournament</h1>
+<p class="subtitle">Printable Rules &amp; Cards — Gauntlet Edition</p>
+
+<!-- ── Fighter cards ── -->
+<h2>Monster Cards</h2>
+<p class="no-print" style="font-size:9pt;color:#666;margin-bottom:10px;">
+  Print, cut out, and sleeve like trading cards. Each fighter starts with 10 HP.
+</p>
+<div class="card-grid">
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Godzilla</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>5</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>1</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Ignores DEF ≤3</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Atomic Breath: 3 unblockable dmg</div>
+  </div>
+  <div class="tags">giant, brute</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Ninja</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>2</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>5</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Auto-dodges the first attack of the match</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Shadow Strike + Vanish: SPD-gap unblockable dmg, then untargetable this round</div>
+  </div>
+  <div class="tags">agile</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Vampire</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>3</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Heals 1 HP whenever it deals damage</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Mesmerize: 2 dmg + opponent skips next turn. Werewolf is immune.</div>
+  </div>
+  <div class="tags">undead, magic_user</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Robot</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>4</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Immune to all control/debuff effects</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Overclock: takes a second action this round</div>
+  </div>
+  <div class="tags">mechanical</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Wizard</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>2</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>3</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Copies the last special used against her</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Counterspell: cancels opponent special + 2 dmg</div>
+  </div>
+  <div class="tags">magic_user</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Pirate</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>3</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Roll d6 at match start — 4-6: gains +1 to all stats; 1-3: no bonus</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Cannonball: roll d6 — 4-6: 4 dmg; 1-3: miss</div>
+  </div>
+  <div class="tags">human</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Werewolf</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>3</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Gains +1 ATK and +1 DEF each time it takes damage (untransformed only). Immune to Mesmerize.</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Transform: stats permanently become ATK 5 / DEF 3 / SPD 5. Heals 3 HP.</div>
+  </div>
+  <div class="tags">beast, brute, lycanthrope</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Kraken</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>1</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Opponent SPD treated as 1. +1 ATK if opponent ATK ≥ 4 at match start.</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Drag Under: removes opponent special + ATK -2</div>
+  </div>
+  <div class="tags">giant, beast, brute</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Mummy</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>2</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>1</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Deals 1 curse dmg to opponent at end of every round</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Ancient Curse: disables opponent passive 3 rounds</div>
+  </div>
+  <div class="tags">undead</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Witch</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>2</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Places 2 traps at match start — each deals 1 dmg when opponent attacks</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Hex: 2 dmg + opp ATK→1, opp DEF -1, Witch ATK +2 permanently</div>
+  </div>
+  <div class="tags">undead, magic_user</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Slime</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>2</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Regenerates 1 HP at end of each round</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Engulf: 2 dmg + opponent DEF -2 permanently</div>
+  </div>
+  <div class="tags">nature, beast</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Swamp Monster</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>4</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Opponent SPD -2 at match start (mired in the bog)</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Quagmire: 2 dmg + bog poison 2 dmg/round × 3 + opponent SPD -2</div>
+  </div>
+  <div class="tags">giant, nature, beast</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Dragon</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>5</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>3</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Scales reduce all incoming damage by 1 (min 1 per hit)</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Fire Breath: 3 unblockable dmg + burns for 1 dmg/round × 3</div>
+  </div>
+  <div class="tags">giant, brute, beast</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Knight</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>5</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Heavy armour reduces all incoming damage by 1 (min 1 per hit)</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Lancer Charge: guaranteed 4 dmg (ignores DEF)</div>
+  </div>
+  <div class="tags">human, armored</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Marine</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>4</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>3</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Combat training: deals +1 dmg when winning an attack clash</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Frag Out: 3 unblockable dmg + shrapnel 1 dmg/round × 2</div>
+  </div>
+  <div class="tags">human, agile</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Ghost</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>2</span>
+    <span><span class="label">DEF</span>1</span>
+    <span><span class="label">SPD</span>5</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Incorporeal: when attacked physically, roll d6 — 4-6: attack phases through Ghost (miss)</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Haunt: 3 dmg + opponent passive disabled 3 rounds</div>
+  </div>
+  <div class="tags">undead, spirit, magic_user</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Sasquatch</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>4</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Wild Instinct: if opponent SPD ≥ 4, gains +2 ATK and +1 SPD at match start</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Thunderclap: 2 dmg + opponent DEF -2 permanently</div>
+  </div>
+  <div class="tags">beast, brute, nature</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Yeti</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>4</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>1</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Frozen Grip: each time Yeti deals damage, opponent loses 1 SPD (min 1, stacks)</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Blizzard: 2 dmg + opponent SPD -2 + frostbite 1 dmg/round × 2</div>
+  </div>
+  <div class="tags">beast, brute, nature</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Griffin</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>4</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>5</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Dive Bomb: first attack of the match deals +2 bonus dmg</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Talon Rake: 4 unblockable dmg</div>
+  </div>
+  <div class="tags">beast, agile, mythic</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Minotaur</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>5</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Labyrinthine Fury: Minotaur attacks cannot be dodged</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Gore: 4 dmg; heals 2 HP if opponent is below 5 HP</div>
+  </div>
+  <div class="tags">beast, brute, mythic</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Possessed Doll</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>2</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>4</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Poltergeist: whenever Possessed Doll takes damage, the attacker takes 1 dmg back</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Possession: 2 dmg + opponent skips next turn</div>
+  </div>
+  <div class="tags">undead, magic_user, eldritch</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Cthulhu</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>5</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Cosmic Terror: opponent ATK -1 and SPD -1 at match start</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Psychic Assault: 4 unblockable dmg + opponent passive disabled 3 rounds</div>
+  </div>
+  <div class="tags">giant, eldritch, cosmic, magic_user</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Orc</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>4</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Battle Frenzy: gains +1 ATK and +1 SPD each time it takes damage</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Pillage: 3 dmg + steals opponent item if they have one</div>
+  </div>
+  <div class="tags">human, brute</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Ogre</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>5</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>1</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Thick Skin: attacks from opponents with ATK ≤ 3 deal 0 damage</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Boulder Throw: 4 unblockable dmg</div>
+  </div>
+  <div class="tags">giant, brute</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Cerberus</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>4</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Pack Instinct: when opponent drops to 5 HP or below, gains +2 ATK (triggers once)</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Hellfire Bite: 3 dmg + opponent passive off 2 rounds + hellfire 1 dmg/round × 3</div>
+  </div>
+  <div class="tags">beast, mythic, undead</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Alien</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>5</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Xenobiology: immune to poison, curse, and all damage-over-time effects</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Acid Spit: 2 dmg + opponent DEF -2 permanently</div>
+  </div>
+  <div class="tags">agile, cosmic</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Medusa</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>3</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Stone Aura: opponent ATK -1 and DEF -1 at match start (partially petrified)</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Full Gaze: opponent DEF -2, SPD -1, skips next turn</div>
+  </div>
+  <div class="tags">mythic, magic_user, eldritch</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Giant Ape</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>5</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Mighty Strength: attacks always deal at least 2 damage</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Chest Pound: 2 dmg + opponent skips next turn</div>
+  </div>
+  <div class="tags">giant, brute, beast</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Giant Lizard</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>4</span>
+    <span><span class="label">DEF</span>4</span>
+    <span><span class="label">SPD</span>2</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Armoured Hide: all incoming damage reduced by 1 (min 1 per hit)</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Tail Sweep: 2 dmg + opponent skips next turn</div>
+  </div>
+  <div class="tags">giant, beast</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Zombie</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>1</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Undying: the first time Zombie would be eliminated, it survives at 1 HP instead</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Infectious Bite: 2 dmg + opponent ATK -1 and DEF -1 permanently</div>
+  </div>
+  <div class="tags">undead, brute</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Unicorn</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>3</span>
+    <span><span class="label">DEF</span>3</span>
+    <span><span class="label">SPD</span>4</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Healing Aura: restores 1 HP at end of each round</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Horn Pierce: 4 unblockable dmg</div>
+  </div>
+  <div class="tags">beast, mythic, magic_user</div>
+</div>
+
+<div class="fighter-card">
+  <div class="card-header">
+    <div class="name">Leprechaun</div>
+    <div class="hp">HP: 10</div>
+  </div>
+  <div class="stats">
+    <span><span class="label">ATK</span>2</span>
+    <span><span class="label">DEF</span>2</span>
+    <span><span class="label">SPD</span>5</span>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Passive</div>
+    <div class="ability-text">Lucky: when taking any hit, roll d6 — 1-2: completely dodge the attack</div>
+  </div>
+  <div class="ability">
+    <div class="ability-label">Special</div>
+    <div class="ability-text">Pot of Gold: heals self 2 HP + opponent skips next turn (distracted by gold)</div>
+  </div>
+  <div class="tags">human, agile, magic_user</div>
+</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ── Item cards ── -->
+<h2>Item Cards</h2>
+<p class="no-print" style="font-size:9pt;color:#666;margin-bottom:10px;">
+  Shuffle separately. Each player draws 2 at game start; 1 more per player after each battle.
+</p>
+<div class="card-grid">
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Iron Sword</div>
+    <div class="category">weapon</div>
+  </div>
+  <div class="desc">2 unblockable dmg. Agile fighters get +1 bonus dmg.</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: giant, mechanical</div><div class="bonus">★ Bonus: agile</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Magic Amulet</div>
+    <div class="category">magic</div>
+  </div>
+  <div class="desc">Absorbs next hit. Magic users also reflect 1 dmg back.</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: mechanical</div><div class="bonus">★ Bonus: magic_user</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Health Potion</div>
+    <div class="category">potion</div>
+  </div>
+  <div class="desc">Restore 4 HP. Beasts get extra healing (6 HP).</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: undead, mechanical</div><div class="bonus">★ Bonus: beast</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Poison Dagger</div>
+    <div class="category">weapon</div>
+  </div>
+  <div class="desc">Poisons opponent 1 dmg/round × 3. Agile fighters and Witch deal double poison.</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: giant, mechanical</div><div class="bonus">★ Bonus: agile, Witch</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Cannon</div>
+    <div class="category">weapon</div>
+  </div>
+  <div class="desc">3 unblockable dmg. Human fighters deal more (4 dmg).</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: agile, magic_user</div><div class="bonus">★ Bonus: human</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Dark Crystal</div>
+    <div class="category">dark</div>
+  </div>
+  <div class="desc">Disables opponent passive 3 rounds. Undead also deal 1 bonus dmg.</div>
+  <div class="restrictions"><div class="bonus">★ Bonus: undead</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Rage Tonic</div>
+    <div class="category">potion</div>
+  </div>
+  <div class="desc">Permanently +2 ATK. Brutes gain +3 ATK instead.</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: mechanical, magic_user</div><div class="bonus">★ Bonus: brute</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Speed Boots</div>
+    <div class="category">gear</div>
+  </div>
+  <div class="desc">Permanently +2 SPD. Agile fighters gain +3 SPD instead.</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: giant, mechanical</div><div class="bonus">★ Bonus: agile</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Grenade</div>
+    <div class="category">weapon</div>
+  </div>
+  <div class="desc">3 unblockable dmg. Brutes hurl it harder for 4 dmg.</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: giant</div><div class="bonus">★ Bonus: brute</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Shrink Spell</div>
+    <div class="category">magic</div>
+  </div>
+  <div class="desc">Magic users only. Opponent ATK -3, DEF -1. Bonus: also deals 2 dmg.</div>
+  <div class="restrictions"><div class="only">Only: magic_user</div><div class="bonus">★ Bonus: magic_user</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Tome of Power</div>
+    <div class="category">magic</div>
+  </div>
+  <div class="desc">Magic users only. Permanently +2 ATK. Wizard also gains +1 SPD.</div>
+  <div class="restrictions"><div class="only">Only: magic_user</div><div class="bonus">★ Bonus: Wizard</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Wolf Fang</div>
+    <div class="category">relic</div>
+  </div>
+  <div class="desc">Lycanthropes only. Triggers Transform immediately and heals 3 HP.</div>
+  <div class="restrictions"><div class="only">Only: lycanthrope</div><div class="bonus">★ Bonus: lycanthrope</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Armour Polish</div>
+    <div class="category">gear</div>
+  </div>
+  <div class="desc">Permanently +2 DEF. Armoured fighters gain +3 DEF instead.</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: agile, magic_user, cosmic</div><div class="bonus">★ Bonus: armored</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Elixir of Life</div>
+    <div class="category">potion</div>
+  </div>
+  <div class="desc">Heal 3 HP. Usable by anyone (even undead and mechanical).</div>
+  <div class="restrictions"><div class="bonus">★ Bonus: nature</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Holy Water</div>
+    <div class="category">magic</div>
+  </div>
+  <div class="desc">3 dmg. Deals double dmg (6) to undead. Undead cannot use it.</div>
+  <div class="restrictions"><div class="cant">✗ Can't use: undead</div></div>
+</div>
+
+<div class="item-card">
+  <div class="card-header">
+    <div class="name">Cursed Idol</div>
+    <div class="category">dark</div>
+  </div>
+  <div class="desc">Eldritch and undead only. 3 dmg + opponent DEF -1 and ATK -1.</div>
+  <div class="restrictions"><div class="only">Only: eldritch, undead</div><div class="bonus">★ Bonus: eldritch</div></div>
+</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ── Quick reference tables ── -->
+<h2>Fighter Quick Reference</h2>
+<div class="rules">
+
+<table>
+  <tr>
+    <th>Fighter</th><th>ATK</th><th>DEF</th><th>SPD</th>
+    <th>Passive</th><th>Special</th>
+  </tr>
+    <tr>
+      <td><strong>Godzilla</strong></td>
+      <td>5</td><td>4</td><td>1</td>
+      <td>Ignores DEF ≤3</td>
+      <td>Atomic Breath: 3 unblockable dmg</td>
+    </tr>
+    <tr>
+      <td><strong>Ninja</strong></td>
+      <td>2</td><td>2</td><td>5</td>
+      <td>Auto-dodges the first attack of the match</td>
+      <td>Shadow Strike + Vanish: SPD-gap unblockable dmg, then untargetable this round</td>
+    </tr>
+    <tr>
+      <td><strong>Vampire</strong></td>
+      <td>3</td><td>3</td><td>3</td>
+      <td>Heals 1 HP whenever it deals damage</td>
+      <td>Mesmerize: 2 dmg + opponent skips next turn. Werewolf is immune.</td>
+    </tr>
+    <tr>
+      <td><strong>Robot</strong></td>
+      <td>4</td><td>4</td><td>2</td>
+      <td>Immune to all control/debuff effects</td>
+      <td>Overclock: takes a second action this round</td>
+    </tr>
+    <tr>
+      <td><strong>Wizard</strong></td>
+      <td>2</td><td>2</td><td>3</td>
+      <td>Copies the last special used against her</td>
+      <td>Counterspell: cancels opponent special + 2 dmg</td>
+    </tr>
+    <tr>
+      <td><strong>Pirate</strong></td>
+      <td>3</td><td>2</td><td>3</td>
+      <td>Roll d6 at match start — 4-6: gains +1 to all stats; 1-3: no bonus</td>
+      <td>Cannonball: roll d6 — 4-6: 4 dmg; 1-3: miss</td>
+    </tr>
+    <tr>
+      <td><strong>Werewolf</strong></td>
+      <td>3</td><td>3</td><td>3</td>
+      <td>Gains +1 ATK and +1 DEF each time it takes damage (untransformed only). Immune to Mesmerize.</td>
+      <td>Transform: stats permanently become ATK 5 / DEF 3 / SPD 5. Heals 3 HP.</td>
+    </tr>
+    <tr>
+      <td><strong>Kraken</strong></td>
+      <td>3</td><td>4</td><td>1</td>
+      <td>Opponent SPD treated as 1. +1 ATK if opponent ATK ≥ 4 at match start.</td>
+      <td>Drag Under: removes opponent special + ATK -2</td>
+    </tr>
+    <tr>
+      <td><strong>Mummy</strong></td>
+      <td>2</td><td>4</td><td>1</td>
+      <td>Deals 1 curse dmg to opponent at end of every round</td>
+      <td>Ancient Curse: disables opponent passive 3 rounds</td>
+    </tr>
+    <tr>
+      <td><strong>Witch</strong></td>
+      <td>2</td><td>3</td><td>2</td>
+      <td>Places 2 traps at match start — each deals 1 dmg when opponent attacks</td>
+      <td>Hex: 2 dmg + opp ATK→1, opp DEF -1, Witch ATK +2 permanently</td>
+    </tr>
+    <tr>
+      <td><strong>Slime</strong></td>
+      <td>2</td><td>4</td><td>2</td>
+      <td>Regenerates 1 HP at end of each round</td>
+      <td>Engulf: 2 dmg + opponent DEF -2 permanently</td>
+    </tr>
+    <tr>
+      <td><strong>Swamp Monster</strong></td>
+      <td>4</td><td>3</td><td>2</td>
+      <td>Opponent SPD -2 at match start (mired in the bog)</td>
+      <td>Quagmire: 2 dmg + bog poison 2 dmg/round × 3 + opponent SPD -2</td>
+    </tr>
+    <tr>
+      <td><strong>Dragon</strong></td>
+      <td>5</td><td>3</td><td>3</td>
+      <td>Scales reduce all incoming damage by 1 (min 1 per hit)</td>
+      <td>Fire Breath: 3 unblockable dmg + burns for 1 dmg/round × 3</td>
+    </tr>
+    <tr>
+      <td><strong>Knight</strong></td>
+      <td>3</td><td>5</td><td>2</td>
+      <td>Heavy armour reduces all incoming damage by 1 (min 1 per hit)</td>
+      <td>Lancer Charge: guaranteed 4 dmg (ignores DEF)</td>
+    </tr>
+    <tr>
+      <td><strong>Marine</strong></td>
+      <td>4</td><td>2</td><td>3</td>
+      <td>Combat training: deals +1 dmg when winning an attack clash</td>
+      <td>Frag Out: 3 unblockable dmg + shrapnel 1 dmg/round × 2</td>
+    </tr>
+    <tr>
+      <td><strong>Ghost</strong></td>
+      <td>2</td><td>1</td><td>5</td>
+      <td>Incorporeal: when attacked physically, roll d6 — 4-6: attack phases through Ghost (miss)</td>
+      <td>Haunt: 3 dmg + opponent passive disabled 3 rounds</td>
+    </tr>
+    <tr>
+      <td><strong>Sasquatch</strong></td>
+      <td>4</td><td>3</td><td>2</td>
+      <td>Wild Instinct: if opponent SPD ≥ 4, gains +2 ATK and +1 SPD at match start</td>
+      <td>Thunderclap: 2 dmg + opponent DEF -2 permanently</td>
+    </tr>
+    <tr>
+      <td><strong>Yeti</strong></td>
+      <td>4</td><td>4</td><td>1</td>
+      <td>Frozen Grip: each time Yeti deals damage, opponent loses 1 SPD (min 1, stacks)</td>
+      <td>Blizzard: 2 dmg + opponent SPD -2 + frostbite 1 dmg/round × 2</td>
+    </tr>
+    <tr>
+      <td><strong>Griffin</strong></td>
+      <td>4</td><td>2</td><td>5</td>
+      <td>Dive Bomb: first attack of the match deals +2 bonus dmg</td>
+      <td>Talon Rake: 4 unblockable dmg</td>
+    </tr>
+    <tr>
+      <td><strong>Minotaur</strong></td>
+      <td>5</td><td>3</td><td>2</td>
+      <td>Labyrinthine Fury: Minotaur attacks cannot be dodged</td>
+      <td>Gore: 4 dmg; heals 2 HP if opponent is below 5 HP</td>
+    </tr>
+    <tr>
+      <td><strong>Possessed Doll</strong></td>
+      <td>2</td><td>2</td><td>4</td>
+      <td>Poltergeist: whenever Possessed Doll takes damage, the attacker takes 1 dmg back</td>
+      <td>Possession: 2 dmg + opponent skips next turn</td>
+    </tr>
+    <tr>
+      <td><strong>Cthulhu</strong></td>
+      <td>5</td><td>4</td><td>2</td>
+      <td>Cosmic Terror: opponent ATK -1 and SPD -1 at match start</td>
+      <td>Psychic Assault: 4 unblockable dmg + opponent passive disabled 3 rounds</td>
+    </tr>
+    <tr>
+      <td><strong>Orc</strong></td>
+      <td>4</td><td>3</td><td>2</td>
+      <td>Battle Frenzy: gains +1 ATK and +1 SPD each time it takes damage</td>
+      <td>Pillage: 3 dmg + steals opponent item if they have one</td>
+    </tr>
+    <tr>
+      <td><strong>Ogre</strong></td>
+      <td>5</td><td>4</td><td>1</td>
+      <td>Thick Skin: attacks from opponents with ATK ≤ 3 deal 0 damage</td>
+      <td>Boulder Throw: 4 unblockable dmg</td>
+    </tr>
+    <tr>
+      <td><strong>Cerberus</strong></td>
+      <td>3</td><td>3</td><td>4</td>
+      <td>Pack Instinct: when opponent drops to 5 HP or below, gains +2 ATK (triggers once)</td>
+      <td>Hellfire Bite: 3 dmg + opponent passive off 2 rounds + hellfire 1 dmg/round × 3</td>
+    </tr>
+    <tr>
+      <td><strong>Alien</strong></td>
+      <td>3</td><td>2</td><td>5</td>
+      <td>Xenobiology: immune to poison, curse, and all damage-over-time effects</td>
+      <td>Acid Spit: 2 dmg + opponent DEF -2 permanently</td>
+    </tr>
+    <tr>
+      <td><strong>Medusa</strong></td>
+      <td>3</td><td>3</td><td>3</td>
+      <td>Stone Aura: opponent ATK -1 and DEF -1 at match start (partially petrified)</td>
+      <td>Full Gaze: opponent DEF -2, SPD -1, skips next turn</td>
+    </tr>
+    <tr>
+      <td><strong>Giant Ape</strong></td>
+      <td>5</td><td>3</td><td>2</td>
+      <td>Mighty Strength: attacks always deal at least 2 damage</td>
+      <td>Chest Pound: 2 dmg + opponent skips next turn</td>
+    </tr>
+    <tr>
+      <td><strong>Giant Lizard</strong></td>
+      <td>4</td><td>4</td><td>2</td>
+      <td>Armoured Hide: all incoming damage reduced by 1 (min 1 per hit)</td>
+      <td>Tail Sweep: 2 dmg + opponent skips next turn</td>
+    </tr>
+    <tr>
+      <td><strong>Zombie</strong></td>
+      <td>3</td><td>2</td><td>1</td>
+      <td>Undying: the first time Zombie would be eliminated, it survives at 1 HP instead</td>
+      <td>Infectious Bite: 2 dmg + opponent ATK -1 and DEF -1 permanently</td>
+    </tr>
+    <tr>
+      <td><strong>Unicorn</strong></td>
+      <td>3</td><td>3</td><td>4</td>
+      <td>Healing Aura: restores 1 HP at end of each round</td>
+      <td>Horn Pierce: 4 unblockable dmg</td>
+    </tr>
+    <tr>
+      <td><strong>Leprechaun</strong></td>
+      <td>2</td><td>2</td><td>5</td>
+      <td>Lucky: when taking any hit, roll d6 — 1-2: completely dodge the attack</td>
+      <td>Pot of Gold: heals self 2 HP + opponent skips next turn (distracted by gold)</td>
+    </tr>
+</table>
+</div>
+
+<h2>Item Quick Reference</h2>
+<div class="rules">
+
+<table>
+  <tr>
+    <th>Item</th><th>Effect</th><th>Restrictions</th><th>Bonus for</th>
+  </tr>
+    <tr>
+      <td><strong>Iron Sword</strong></td>
+      <td>2 unblockable dmg. Agile fighters get +1 bonus dmg.</td>
+      <td>✗ giant, mechanical</td>
+      <td>agile</td>
+    </tr>
+    <tr>
+      <td><strong>Magic Amulet</strong></td>
+      <td>Absorbs next hit. Magic users also reflect 1 dmg back.</td>
+      <td>✗ mechanical</td>
+      <td>magic_user</td>
+    </tr>
+    <tr>
+      <td><strong>Health Potion</strong></td>
+      <td>Restore 4 HP. Beasts get extra healing (6 HP).</td>
+      <td>✗ undead, mechanical</td>
+      <td>beast</td>
+    </tr>
+    <tr>
+      <td><strong>Poison Dagger</strong></td>
+      <td>Poisons opponent 1 dmg/round × 3. Agile fighters and Witch deal double poison.</td>
+      <td>✗ giant, mechanical</td>
+      <td>agile, Witch</td>
+    </tr>
+    <tr>
+      <td><strong>Cannon</strong></td>
+      <td>3 unblockable dmg. Human fighters deal more (4 dmg).</td>
+      <td>✗ agile, magic_user</td>
+      <td>human</td>
+    </tr>
+    <tr>
+      <td><strong>Dark Crystal</strong></td>
+      <td>Disables opponent passive 3 rounds. Undead also deal 1 bonus dmg.</td>
+      <td>✗ —</td>
+      <td>undead</td>
+    </tr>
+    <tr>
+      <td><strong>Rage Tonic</strong></td>
+      <td>Permanently +2 ATK. Brutes gain +3 ATK instead.</td>
+      <td>✗ mechanical, magic_user</td>
+      <td>brute</td>
+    </tr>
+    <tr>
+      <td><strong>Speed Boots</strong></td>
+      <td>Permanently +2 SPD. Agile fighters gain +3 SPD instead.</td>
+      <td>✗ giant, mechanical</td>
+      <td>agile</td>
+    </tr>
+    <tr>
+      <td><strong>Grenade</strong></td>
+      <td>3 unblockable dmg. Brutes hurl it harder for 4 dmg.</td>
+      <td>✗ giant</td>
+      <td>brute</td>
+    </tr>
+    <tr>
+      <td><strong>Shrink Spell</strong></td>
+      <td>Magic users only. Opponent ATK -3, DEF -1. Bonus: also deals 2 dmg.</td>
+      <td>Only: magic_user</td>
+      <td>magic_user</td>
+    </tr>
+    <tr>
+      <td><strong>Tome of Power</strong></td>
+      <td>Magic users only. Permanently +2 ATK. Wizard also gains +1 SPD.</td>
+      <td>Only: magic_user</td>
+      <td>Wizard</td>
+    </tr>
+    <tr>
+      <td><strong>Wolf Fang</strong></td>
+      <td>Lycanthropes only. Triggers Transform immediately and heals 3 HP.</td>
+      <td>Only: lycanthrope</td>
+      <td>lycanthrope</td>
+    </tr>
+    <tr>
+      <td><strong>Armour Polish</strong></td>
+      <td>Permanently +2 DEF. Armoured fighters gain +3 DEF instead.</td>
+      <td>✗ agile, magic_user, cosmic</td>
+      <td>armored</td>
+    </tr>
+    <tr>
+      <td><strong>Elixir of Life</strong></td>
+      <td>Heal 3 HP. Usable by anyone (even undead and mechanical).</td>
+      <td>✗ —</td>
+      <td>nature</td>
+    </tr>
+    <tr>
+      <td><strong>Holy Water</strong></td>
+      <td>3 dmg. Deals double dmg (6) to undead. Undead cannot use it.</td>
+      <td>✗ undead</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>Cursed Idol</strong></td>
+      <td>Eldritch and undead only. 3 dmg + opponent DEF -1 and ATK -1.</td>
+      <td>Only: eldritch, undead</td>
+      <td>eldritch</td>
+    </tr>
+</table>
+</div>
+
+
+<div class="rules section-break">
+
+<h2>Gauntlet Rules</h2>
+
+<h3>What you need</h3>
+<ul>
+  <li>Monster Cards &amp; Item Cards (cut from this sheet)</li>
+  <li>10 HP tokens per fighter — coins, a d10, or tally marks</li>
+  <li><strong>1–2 six-sided dice (d6)</strong> — needed for several monster abilities</li>
+  <li>Something to hide your action choice each round (a cupped hand works)</li>
+</ul>
+
+<h3>Dice rolls (d6)</h3>
+<p>Several monsters and items use a d6 roll. All results below use a standard six-sided die:</p>
+<table>
+  <tr><th>Monster / Mechanic</th><th>When to roll</th><th>Result</th></tr>
+  <tr><td><strong>Pirate</strong> — Passive</td><td>Roll at match start</td><td>4–6: +1 to all stats &nbsp;|&nbsp; 1–3: no bonus</td></tr>
+  <tr><td><strong>Pirate</strong> — Cannonball</td><td>Roll when special is used</td><td>4–6: 4 damage &nbsp;|&nbsp; 1–3: miss</td></tr>
+  <tr><td><strong>Ghost</strong> — Incorporeal</td><td>Roll each time Ghost is attacked physically</td><td>4–6: attack phases through (miss) &nbsp;|&nbsp; 1–3: hit lands</td></tr>
+  <tr><td><strong>Leprechaun</strong> — Lucky</td><td>Roll each time Leprechaun takes any hit</td><td>1–2: completely dodge &nbsp;|&nbsp; 3–6: hit lands</td></tr>
+</table>
+
+<h3>Setup</h3>
+<ol>
+  <li>Shuffle the Monster Cards. Deal <strong>3 to each player</strong> face-down. (No duplicates.)</li>
+  <li>Shuffle the Item Cards. Deal <strong>2 to each player</strong> face-down.</li>
+  <li>Each player looks at their cards privately.</li>
+</ol>
+
+<h3>Starting a battle</h3>
+<ol>
+  <li>Both players secretly choose which monster to send first, then reveal simultaneously.</li>
+  <li>Each player may assign <strong>one Item Card</strong> from their hand to their active monster (face-down, then reveal). Saving items for later is valid.</li>
+  <li>Place 10 HP tokens on each active monster.</li>
+</ol>
+
+<h3>Each round</h3>
+<p>Both players secretly choose one action, then reveal at the same time:</p>
+<table>
+  <tr><th>Action</th><th>What it does</th></tr>
+  <tr><td><strong>Attack</strong></td><td>Clash with your opponent</td></tr>
+  <tr><td><strong>Defend</strong></td><td>Block — an incoming Attack deals 0 damage this round</td></tr>
+  <tr><td><strong>Special</strong></td><td>Trigger your monster's special ability (once is best, but reusable)</td></tr>
+  <tr><td><strong>Item</strong></td><td>Use the item assigned to your monster (one-time, then discard)</td></tr>
+</table>
+
+<h3>Resolving actions</h3>
+<table>
+  <tr><th>Matchup</th><th>Result</th></tr>
+  <tr><td>Attack vs Defend</td><td>Attacker deals 0 damage</td></tr>
+  <tr><td>Attack vs Attack</td><td>Higher ATK wins → deals ATK − opponent DEF (min 1). Tied ATK? Higher SPD wins.</td></tr>
+  <tr><td>Attack vs Special</td><td>Special resolves first; attack lands unless the special prevented it</td></tr>
+  <tr><td>Special vs Special</td><td>Both resolve — higher SPD goes first</td></tr>
+  <tr><td>Defend vs Special</td><td>Special resolves normally</td></tr>
+  <tr><td>Item (any)</td><td>Resolves in SPD order alongside the other action</td></tr>
+</table>
+
+<h3>Between battles</h3>
+<ul>
+  <li>When a monster reaches 0 HP, that battle ends.</li>
+  <li>The <strong>winner stays on the field</strong> — keep their HP tokens as they are.</li>
+  <li>Temporary effects (poison, mesmerize, passive disables) clear. Permanent changes (stat boosts, Transform, Hex) carry over.</li>
+  <li>Both players draw <strong>1 item</strong> from the remaining deck.</li>
+  <li>The losing player fields their next monster (10 HP) and may assign one item from their hand.</li>
+</ul>
+
+<h3>Winning</h3>
+<p>The first player to <strong>run out of monsters loses</strong>. Their opponent wins the gauntlet.</p>
+<p><strong>Tiebreaker:</strong> If both players' last monsters are knocked out in the same round, the player whose monster had more HP before the killing blow wins. If still tied, replay the final battle with fresh monsters.</p>
+
+<h3>Monster tags (for item rules)</h3>
+<table>
+  <tr><th>Tag</th><th>Fighters</th></tr>
+  <tr><td>Giant</td><td>Godzilla, Kraken</td></tr>
+  <tr><td>Brute</td><td>Godzilla, Werewolf, Kraken</td></tr>
+  <tr><td>Magic User</td><td>Vampire, Wizard, Witch</td></tr>
+  <tr><td>Undead</td><td>Vampire, Mummy, Witch</td></tr>
+  <tr><td>Mechanical</td><td>Robot</td></tr>
+  <tr><td>Agile</td><td>Ninja</td></tr>
+  <tr><td>Beast</td><td>Werewolf, Kraken</td></tr>
+  <tr><td>Human</td><td>Pirate</td></tr>
+</table>
+
+<h3>Notable counter relationships</h3>
+<ul>
+  <li><strong>Kraken</strong> counters <strong>Ninja</strong> — Kraken's passive caps Ninja's SPD to 1, gutting Shadow Strike</li>
+  <li><strong>Werewolf</strong> resists <strong>Vampire</strong> — immune to Mesmerize</li>
+  <li><strong>Witch / Wizard</strong> counter <strong>Godzilla</strong> — Hex and Shrink Spell cripple his ATK</li>
+  <li><strong>Mummy</strong> punishes turtling — 1 curse damage every round, no way to block it</li>
+</ul>
+
+</div>
+
+
+</body>
+</html>
