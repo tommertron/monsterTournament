@@ -77,18 +77,41 @@ Fighters keep all permanent stat changes between battles (Werewolf stacks, Trans
 
 All fighters start with **10 HP**.
 
-| Fighter   | ATK | DEF | SPD | Passive | Special |
-|-----------|-----|-----|-----|---------|---------|
-| Godzilla  | 5   | 4   | 1   | Ignores opponent DEF ≤ 3 | **Atomic Breath** — 3 unblockable damage |
-| Ninja     | 2   | 2   | 5   | Auto-dodges the first attack of the match | **Shadow Strike + Vanish** — deals (own SPD − opp SPD) unblockable damage (max 3), then can't be attacked this round |
-| Vampire   | 3   | 3   | 3   | Heals 1 HP whenever it deals damage | **Mesmerize** — 2 damage (blood drain) + opponent skips next turn. Werewolf is immune. |
-| Robot     | 4   | 4   | 2   | Immune to all control/debuff effects | **Overclock** — takes a second action this round (attacks again) |
-| Wizard    | 2   | 2   | 3   | Copies the last special used against her | **Counterspell** — cancels opponent's special + deals 1 damage |
-| Pirate    | 3   | 2   | 3   | Rolls d6 at match start — on 4+ gains +1 to all stats | **Cannonball** — coin flip for 4 damage or nothing |
-| Werewolf  | 3   | 3   | 3   | Gains +1 ATK and +1 DEF each time it takes damage (untransformed only). Immune to Mesmerize. | **Transform** — stats permanently become ATK 5 / DEF 3 / SPD 5 |
-| Kraken    | 3   | 4   | 1   | Opponent's SPD treated as 1. Gains +1 ATK if opponent ATK ≥ 4 at match start. | **Drag Under** — removes opponent's special for the match and reduces their ATK by 2 |
-| Mummy     | 2   | 4   | 1   | Deals 1 curse damage to opponent at end of every round | **Ancient Curse** — disables opponent's passive for 3 rounds |
-| Witch     | 2   | 3   | 2   | Places 2 traps at match start — each deals 1 damage when the opponent attacks | **Hex** — sets opponent ATK to 1, reduces opponent DEF by 1, and Witch gains +2 ATK permanently |
+The roster currently has **31 monsters**. `config.json` is the source of truth — these are the current stats.
+
+| Monster | ATK | DEF | SPD | Passive | Special |
+|---------|-----|-----|-----|---------|---------|
+| Ninja | 2 | 2 | 5 | Auto-dodges the first attack of the match | Shadow Strike + Vanish: SPD-gap unblockable dmg, then untargetable this round |
+| Vampire | 3 | 3 | 3 | Heals 1 HP whenever it deals damage | Mesmerize: 2 dmg + opponent skips next turn. Werewolf is immune. |
+| Robot | 4 | 4 | 2 | Immune to all control/debuff effects | Overclock: takes a second action this round |
+| Wizard | 2 | 2 | 3 | Copies the last special used against her | Counterspell: cancels opponent special + 2 dmg |
+| Pirate | 3 | 2 | 3 | Roll d6 at match start — 4-6: gains +1 to all stats; 1-3: no bonus | Cannonball: roll d6 — 4-6: 4 dmg; 1-3: miss |
+| Werewolf | 3 | 3 | 3 | Gains +1 ATK and +1 DEF each time it takes damage (untransformed only). Immune to Mesmerize. | Transform: stats permanently become ATK 5 / DEF 3 / SPD 5. Heals 3 HP. |
+| Kraken | 3 | 4 | 1 | Opponent SPD treated as 1. +1 ATK if opponent ATK ≥ 4 at match start. | Drag Under: removes opponent special + ATK -2 |
+| Mummy | 2 | 4 | 1 | Deals 1 curse dmg to opponent at end of every round | Ancient Curse: disables opponent passive 3 rounds |
+| Witch | 2 | 3 | 2 | Places 2 traps at match start — each deals 1 dmg when opponent attacks | Hex: 2 dmg + opp ATK→1, opp DEF -1, Witch ATK +2 permanently |
+| Slime | 2 | 4 | 2 | Regenerates 1 HP at end of each round | Engulf: 2 dmg + opponent DEF -2 permanently |
+| Swamp Monster | 4 | 3 | 2 | Opponent SPD -2 at match start (mired in the bog) | Quagmire: 2 dmg + bog poison 2 dmg/round × 3 + opponent SPD -2 |
+| Dragon | 5 | 3 | 3 | Scales reduce all incoming damage by 1 (min 1 per hit) | Fire Breath: 3 unblockable dmg + burns for 1 dmg/round × 3 |
+| Knight | 3 | 5 | 2 | Heavy armour reduces all incoming damage by 1 (min 1 per hit) | Lancer Charge: guaranteed 4 dmg (ignores DEF) |
+| Marine | 4 | 2 | 3 | Combat training: deals +1 dmg when winning an attack clash | Frag Out: 3 unblockable dmg + shrapnel 1 dmg/round × 2 |
+| Ghost | 2 | 1 | 5 | Incorporeal: when attacked physically, roll d6 — 4-6: attack phases through Ghost (miss) | Haunt: 3 dmg + opponent passive disabled 3 rounds |
+| Sasquatch | 4 | 3 | 2 | Wild Instinct: if opponent SPD ≥ 4, gains +2 ATK and +1 SPD at match start | Thunderclap: 2 dmg + opponent DEF -2 permanently |
+| Yeti | 4 | 4 | 1 | Frozen Grip: each time Yeti deals damage, opponent loses 1 SPD (min 1, stacks) | Blizzard: 2 dmg + opponent SPD -2 + frostbite 1 dmg/round × 2 |
+| Griffin | 4 | 2 | 5 | Dive Bomb: first attack of the match deals +2 bonus dmg | Talon Rake: 4 unblockable dmg |
+| Minotaur | 5 | 3 | 2 | Labyrinthine Fury: Minotaur attacks cannot be dodged | Gore: 4 dmg; heals 2 HP if opponent is below 5 HP |
+| Possessed Doll | 2 | 2 | 4 | Poltergeist: whenever Possessed Doll takes damage, the attacker takes 1 dmg back | Possession: 2 dmg + opponent skips next turn |
+| Cthulhu | 5 | 4 | 2 | Cosmic Terror: opponent ATK -1 and SPD -1 at match start | Psychic Assault: 4 unblockable dmg + opponent passive disabled 3 rounds |
+| Orc | 4 | 3 | 2 | Battle Frenzy: gains +1 ATK and +1 SPD each time it takes damage | Pillage: 3 dmg + steals opponent item if they have one |
+| Ogre | 5 | 4 | 1 | Thick Skin: attacks from opponents with ATK ≤ 3 deal 0 damage | Boulder Throw: 4 unblockable dmg |
+| Cerberus | 3 | 3 | 4 | Pack Instinct: when opponent drops to 5 HP or below, gains +2 ATK (triggers once) | Hellfire Bite: 3 dmg + opponent passive off 2 rounds + hellfire 1 dmg/round × 3 |
+| Alien | 3 | 2 | 5 | Xenobiology: immune to poison, curse, and all damage-over-time effects | Acid Spit: 2 dmg + opponent DEF -2 permanently |
+| Medusa | 3 | 3 | 3 | Stone Aura: opponent ATK -1 and DEF -1 at match start (partially petrified) | Full Gaze: opponent DEF -2, SPD -1, skips next turn |
+| Giant Ape | 5 | 3 | 2 | Mighty Strength: attacks always deal at least 2 damage | Chest Pound: 2 dmg + opponent skips next turn |
+| Giant Lizard | 4 | 4 | 2 | Armoured Hide: all incoming damage reduced by 1 (min 1 per hit) | Tail Sweep: 2 dmg + opponent skips next turn |
+| Zombie | 3 | 2 | 1 | Undying: the first time Zombie would be eliminated, it survives at 1 HP instead | Infectious Bite: 2 dmg + opponent ATK -1 and DEF -1 permanently |
+| Unicorn | 3 | 3 | 4 | Healing Aura: restores 1 HP at end of each round | Horn Pierce: 4 unblockable dmg |
+| Leprechaun | 2 | 2 | 5 | Lucky: when taking any hit, roll d6 — 1-2: completely dodge the attack | Pot of Gold: heals self 2 HP + opponent skips next turn (distracted by gold) |
 
 ### Dice rolls (d6)
 
@@ -103,10 +126,11 @@ All fighters start with **10 HP**.
 
 ### Notable counter relationships
 
-- **Kraken** neutralises **Ninja** — Kraken's SPD passive caps Ninja's Shadow Strike to 1 damage
+- **Kraken** neutralises fast fighters — its SPD passive caps Ninja's Shadow Strike to 1 damage
 - **Werewolf** resists **Vampire** — immune to Mesmerize
-- **Witch** counters **Godzilla** — Hex guts Godzilla's ATK and DEF
+- **Witch** counters big bruisers — Hex guts a heavy hitter's ATK and DEF in one move
 - **Kraken** and **Mummy** punish high-ATK fighters via Drag Under and passive curse
+- **Alien** shrugs off the damage-over-time crowd (Poison Dagger, Quagmire, hellfire, frostbite)
 
 ---
 
@@ -132,18 +156,28 @@ Each round both fighters **simultaneously** choose one of: **Attack**, **Defend*
 
 Each fighter draws one random item at match start (filtered to items they're allowed to use). Items are used once then consumed. Some fighters get **bonus effects** when using certain items.
 
-| Item | Effect | Can't Use | Bonus For |
-|------|--------|-----------|-----------|
-| Iron Sword | 2 unblockable damage | Giants, Robot | Ninja (+3 dmg) |
-| Magic Amulet | Absorbs the next hit taken | Robot | Magic users (also reflects 1 dmg back) |
-| Health Potion | Heal 4 HP | Vampire, Mummy, Robot | Werewolf (heal 6) |
-| Poison Dagger | Poison opponent: 1 dmg/round × 3 rounds | Giants, Robot | Ninja, Witch (2 dmg/round) |
-| Cannon | 3 unblockable damage | Ninja, Wizard, Witch | Pirate (4 dmg) |
-| Dark Crystal | Disable opponent passive 3 rounds | *(Robot resists)* | Undead (+1 damage) |
-| Rage Tonic | +2 ATK permanently | Robot, Wizard, Witch, Vampire | Brutes — Godzilla, Werewolf, Kraken (+3 ATK) |
-| Speed Boots | +2 SPD permanently | Giants, Robot | Ninja (+3 SPD) |
+There are **16 items**. The `Can't use` and `Bonus for` columns are matched by fighter name *or* tag.
 
-**Tags used for item rules:** `giant`, `brute`, `magic_user`, `undead`, `beast`, `agile`, `mechanical`, `human`
+| Item | Effect | Can't use | Bonus for |
+|------|--------|-----------|-----------|
+| Iron Sword | 2 unblockable dmg. Agile fighters get +1 bonus dmg. | giant, mechanical | agile |
+| Magic Amulet | Absorbs next hit. Magic users also reflect 1 dmg back. | mechanical | magic_user |
+| Health Potion | Restore 4 HP. Beasts get extra healing (6 HP). | undead, mechanical | beast |
+| Poison Dagger | Poisons opponent 1 dmg/round × 3. Agile fighters and Witch deal double poison. | giant, mechanical | agile, Witch |
+| Cannon | 3 unblockable dmg. Human fighters deal more (4 dmg). | agile, magic_user | human |
+| Dark Crystal | Disables opponent passive 3 rounds. Undead also deal 1 bonus dmg. | — | undead |
+| Rage Tonic | Permanently +2 ATK. Brutes gain +3 ATK instead. | mechanical, magic_user | brute |
+| Speed Boots | Permanently +2 SPD. Agile fighters gain +3 SPD instead. | giant, mechanical | agile |
+| Grenade | 3 unblockable dmg. Brutes hurl it harder for 4 dmg. | giant | brute |
+| Shrink Spell | Magic users only. Opponent ATK -3, DEF -1. Bonus: also deals 2 dmg. | — | magic_user |
+| Tome of Power | Magic users only. Permanently +2 ATK. Wizard also gains +1 SPD. | — | Wizard |
+| Wolf Fang | Lycanthropes only. Triggers Transform immediately and heals 3 HP. | — | lycanthrope |
+| Armour Polish | Permanently +2 DEF. Armoured fighters gain +3 DEF instead. | agile, magic_user, cosmic | armored |
+| Elixir of Life | Heal 3 HP. Usable by anyone (even undead and mechanical). | — | nature |
+| Holy Water | 3 dmg. Deals double dmg (6) to undead. Undead cannot use it. | undead | — |
+| Cursed Idol | Eldritch and undead only. 3 dmg + opponent DEF -1 and ATK -1. | — | eldritch |
+
+**Tags used for item and ability rules:** `agile`, `armored`, `beast`, `brute`, `cosmic`, `eldritch`, `giant`, `human`, `lycanthrope`, `magic_user`, `mechanical`, `mythic`, `nature`, `spirit`, `undead`
 
 ---
 
@@ -155,7 +189,7 @@ All fighter stats and item values live in **`config.json`** — no code changes 
 
 ```json
 "fighters": [
-  { "name": "Godzilla", "atk": 5, "def": 4, "spd": 1, "tags": ["giant", "brute"] }
+  { "name": "Giant Lizard", "atk": 4, "def": 4, "spd": 2, "tags": ["giant", "beast"] }
 ]
 ```
 
@@ -288,34 +322,6 @@ The gauntlet ends when one player has **no monsters left**. The opponent wins.
 
 ---
 
-### Quick monster reference
+### Quick reference
 
-| Monster | ATK | DEF | SPD | Special | Passive |
-|---------|-----|-----|-----|---------|---------|
-| Godzilla | 5 | 4 | 1 | Atomic Breath: 3 unblockable dmg | Ignores DEF ≤ 3 |
-| Ninja | 2 | 2 | 5 | Shadow Strike + Vanish: SPD-gap unblockable dmg, then untargetable this round | Auto-dodges first attack |
-| Vampire | 3 | 3 | 3 | Mesmerize: 2 dmg + opponent skips next turn | Heals 1 HP on dealing damage |
-| Robot | 4 | 4 | 2 | Overclock: attacks twice this round | Immune to control/debuff effects |
-| Wizard | 2 | 2 | 3 | Counterspell: cancel opponent's special + 1 dmg | Copies last special used against her |
-| Pirate | 3 | 2 | 3 | Cannonball: flip a coin — heads = 4 dmg, tails = nothing | Rolls d6 at match start: 4+ gives +1 all stats |
-| Werewolf | 3 | 3 | 3 | Transform: stats permanently become ATK 5 / DEF 3 / SPD 5 | Gains +1 ATK and +1 DEF each time it takes damage. Immune to Mesmerize. |
-| Kraken | 3 | 4 | 1 | Drag Under: removes opponent's special + ATK –2 | Opponent's SPD treated as 1. +1 ATK if opponent ATK ≥ 4 at match start. |
-| Mummy | 2 | 4 | 1 | Ancient Curse: disables opponent passive 3 rounds | Deals 1 curse damage to opponent at end of every round |
-| Witch | 2 | 3 | 2 | Hex: sets opponent ATK to 1, reduces opponent DEF by 1, Witch gains +2 ATK permanently | Places 2 traps at match start — each deals 1 damage when the opponent attacks |
-
----
-
-### Quick item reference
-
-| Item | Effect | Can't use | Bonus for |
-|------|--------|-----------|-----------|
-| Iron Sword | 2 unblockable dmg | Giants, Robot | Ninja (3 dmg instead) |
-| Magic Amulet | Absorbs next hit | Robot | Magic users (also reflects 1 dmg back) |
-| Health Potion | Heal 4 HP | Vampire, Mummy, Robot | Werewolf (heals 6) |
-| Poison Dagger | Poison: 1 dmg/round × 3 rounds | Giants, Robot | Ninja, Witch (2 dmg/round) |
-| Cannon | 3 unblockable dmg | Ninja, Wizard, Witch | Pirate (4 dmg) |
-| Dark Crystal | Disable opponent passive 3 rounds | — (Robot resists) | Undead (+1 bonus dmg) |
-| Rage Tonic | +2 ATK permanently | Robot, Wizard, Witch, Vampire | Brutes: Godzilla, Werewolf, Kraken (+3 ATK) |
-| Speed Boots | +2 SPD permanently | Giants, Robot | Ninja (+3 SPD) |
-
-**Monster tags:** Giant = Godzilla, Kraken · Brute = Godzilla, Werewolf, Kraken · Magic User = Vampire, Wizard, Witch · Undead = Vampire, Mummy, Witch · Mechanical = Robot · Agile = Ninja · Beast = Werewolf, Kraken · Human = Pirate
+For the full monster and item stats, see the **Fighters** and **Items** tables above, or generate the printable rulebook (`python generate_html.py` → `rules.html`), which lays every monster and item out as a cut-out card with a tag cheat-sheet. The printable is the friendliest thing to keep at the table.
